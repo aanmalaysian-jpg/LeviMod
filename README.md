@@ -1,8 +1,10 @@
 # LeviLauncher Android Mod Template
 
-This is a CMake template for LeviLauncher Android native mods. It includes a
-ready-to-use `manifest.json`, CMake project, minimal `ClangeMeMod`, packaging script,
-typed config generation, and GitHub Actions workflow.
+This LeviLauncher Android native mod adds a toggle-to-use XP button for
+Minecraft Bedrock 1.26.70. Select an XP bottle, then tap the **XP** HUD button
+to keep using it; tap again to stop. The game controls its actual item-use
+cooldown, so this does not make bottles throw faster than the game normally
+allows.
 
 ## Project Layout
 
@@ -76,12 +78,12 @@ cmake -S . -B build-arm64-v8a `
   -DANDROID_ABI=arm64-v8a `
   -DANDROID_PLATFORM=android-28 `
   -DANDROID_STL=c++_shared `
-  -DMOD_ID=clange_me `
-  -DMOD_NAME="Clange Me Mod" `
+  -DMOD_ID=quick_xp `
+  -DMOD_NAME="Quick XP" `
   -DMOD_AUTHOR="clange_me" `
   -DMOD_VERSION=0.1.0 `
-  -DMOD_LIBRARY_NAME=clange_me `
-  -DMOD_MINECRAFT_VERSIONS='["1.21.*"]' `
+  -DMOD_LIBRARY_NAME=quick_xp `
+  -DMOD_MINECRAFT_VERSIONS='["1.26.70"]' `
   "-DMOD_ICON="
 
 cmake --build build-arm64-v8a --target levi_package
@@ -89,7 +91,12 @@ cmake --build build-arm64-v8a --target levi_package
 
 ## Lifecycle
 
-Write your mod logic in [src/mod/MyMod.cpp](src/mod/MyMod.cpp):
+The mod registers a **Quick XP** module in LeviLauncher’s Mod Menu and an **XP**
+toggle button. The button sends Android’s standard right-trigger key
+(`AKEYCODE_BUTTON_R2`) to Minecraft while held. Configure the HUD button’s
+visibility and position in LeviLauncher.
+
+Write lifecycle logic in [src/mod/MyMod.cpp](src/mod/MyMod.cpp):
 
 ```cpp
 ClangeMeMod::ClangeMeMod() : mSelf(*ll::mod::NativeMod::current()) {}

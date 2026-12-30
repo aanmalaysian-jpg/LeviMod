@@ -22,9 +22,12 @@ class ClangeMeMod {
     bool unload();
 
   private:
+    void unregisterQuickXpControls();
+
     ll::mod::NativeMod &mSelf;
     ModConfig mConfig;
     std::optional<pl::config::ConfigFile<ModConfig>> mConfigFile;
+    bool mQuickXpRegistered = false;
 };
 
 } // namespace clange_me
